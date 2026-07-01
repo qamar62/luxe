@@ -1,29 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-
-const categories = [
-  {
-    name: "Luxury Pret",
-    desc: "Statement formals for special evenings",
-    img: "https://images.unsplash.com/photo-1733731402869-57e0cce24aea?auto=format&fit=crop&w=700&q=80",
-  },
-  {
-    name: "Lawn Collection",
-    desc: "Breathable everyday elegance",
-    img: "https://images.unsplash.com/photo-1701252072712-e939599623f2?auto=format&fit=crop&w=700&q=80",
-  },
-  {
-    name: "Embroidered 3-Piece",
-    desc: "Shirt, trouser & dupatta sets",
-    img: "https://images.unsplash.com/photo-1707576618343-26a1b377ca7a?auto=format&fit=crop&w=700&q=80",
-  },
-  {
-    name: "Formal & Bridal",
-    desc: "Heavily worked occasion wear",
-    img: "https://images.unsplash.com/photo-1747847471517-952a3eb93a89?auto=format&fit=crop&w=700&q=80",
-  },
-];
+import { defaultContent } from "@/lib/defaults";
 
 const card = {
   hidden: { y: 40, opacity: 0 },
@@ -34,7 +12,8 @@ const card = {
   }),
 };
 
-export default function Categories() {
+export default function Categories({ items = defaultContent.categories }) {
+  const categories = items;
   return (
     <section id="categories" className="section-pad mx-auto max-w-7xl py-24">
       <div className="mb-14 text-center">

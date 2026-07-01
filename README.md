@@ -46,12 +46,46 @@ vercel        # follow prompts, accept defaults
 vercel --prod # promote to production
 ```
 
-## Replace the images
+## Admin dashboard (change images without code)
 
-Product/category images currently use Unsplash placeholders. Swap the image
-URLs in `components/Collection.jsx`, `components/Categories.jsx`,
-`components/Hero.jsx`, and `components/About.jsx` with your own product photos
-(host them or place them in a `/public` folder and reference as `/photo.jpg`).
+There is a simple password-protected admin at **`/admin`** where a non-technical
+person can upload new photos for the hero, categories, products and about
+section. Changes go live on the homepage within a few seconds (just refresh).
+
+How it works: uploaded images are stored in **Vercel Blob**, and the list of
+active images is saved as a small `content.json` in the same Blob store — so
+there is no database to manage.
+
+### One-time setup on Vercel
+
+1. Deploy the project to Vercel (see above).
+2. In your Vercel project, go to **Storage → Create Database → Blob**, and
+   connect it to the project. Vercel automatically adds the
+   `BLOB_READ_WRITE_TOKEN` environment variable.
+3. Go to **Settings → Environment Variables** and add:
+   - `ADMIN_PASSWORD` = a strong password of your choice.
+4. **Redeploy** (Deployments → ⋯ → Redeploy) so the new variables take effect.
+5. Visit `https://your-site.vercel.app/admin`, sign in with your password, and
+   start uploading images.
+
+Until a Blob store is connected, the site still works and shows the default
+images — you just can't upload new ones yet.
+
+### Using it locally
+
+To test uploads on your own machine, pull the Blob token after connecting it:
+
+```bash
+npm i -g vercel
+vercel link         # link this folder to your Vercel project
+vercel env pull .env.local
+```
+
+Then add `ADMIN_PASSWORD=...` to `.env.local` and run `npm run dev`.
+
+> In the admin you can edit each suit's **image, title, price, detail and badge**,
+> and toggle **Show on website** to hide sold-out items. Hero, category and
+> about images are image-only. The starting defaults live in `lib/defaults.js`.
 
 ## Tech
 

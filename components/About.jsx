@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Scissors, Truck, BadgeCheck, Gem } from "lucide-react";
+import { defaultContent } from "@/lib/defaults";
 
 const features = [
   { icon: Gem, title: "Premium Fabrics", desc: "Hand-picked lawn, chiffon, organza & silk." },
@@ -10,7 +11,7 @@ const features = [
   { icon: BadgeCheck, title: "Quality Promise", desc: "Loved by 5,000+ happy customers." },
 ];
 
-export default function About() {
+export default function About({ image = defaultContent.about.image }) {
   return (
     <section id="about" className="section-pad mx-auto max-w-7xl py-24">
       <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-2">
@@ -23,7 +24,7 @@ export default function About() {
         >
           <div className="aspect-[4/5] overflow-hidden rounded-[2rem] shadow-soft ring-1 ring-gold/20">
             <img
-              src="https://images.unsplash.com/photo-1733209484732-6b094322a89f?auto=format&fit=crop&w=900&q=80"
+              src={image}
               alt="The Luxe By Rahmah atelier"
               className="h-full w-full object-cover"
             />

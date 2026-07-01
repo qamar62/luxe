@@ -3,45 +3,7 @@
 import { motion } from "framer-motion";
 import { Heart } from "lucide-react";
 import { whatsappLink } from "@/lib/site";
-
-const products = [
-  {
-    name: "Rosewood Embroidered 3-Piece",
-    price: "Rs 6,900",
-    tag: "Bestseller",
-    img: "https://images.unsplash.com/photo-1733470381571-c3d082e68457?auto=format&fit=crop&w=700&q=80",
-  },
-  {
-    name: "Ivory Chikankari Lawn",
-    price: "Rs 4,500",
-    tag: "New",
-    img: "https://images.unsplash.com/photo-1733470381591-c5dfb9df3c3d?auto=format&fit=crop&w=700&q=80",
-  },
-  {
-    name: "Blush Organza Formal",
-    price: "Rs 9,200",
-    tag: "Luxury",
-    img: "https://images.unsplash.com/photo-1705920824583-0e783235394d?auto=format&fit=crop&w=700&q=80",
-  },
-  {
-    name: "Gold Zari Festive Suit",
-    price: "Rs 8,400",
-    tag: "Festive",
-    img: "https://images.unsplash.com/photo-1597983073540-684a10b15ab1?auto=format&fit=crop&w=700&q=80",
-  },
-  {
-    name: "Peach Printed Lawn 2-Piece",
-    price: "Rs 3,800",
-    tag: "Summer",
-    img: "https://images.unsplash.com/photo-1733209590486-4ed0bfcbc52a?auto=format&fit=crop&w=700&q=80",
-  },
-  {
-    name: "Mauve Hand-worked Pret",
-    price: "Rs 7,600",
-    tag: "Limited",
-    img: "https://images.unsplash.com/photo-1733209589578-97136bee7d7a?auto=format&fit=crop&w=700&q=80",
-  },
-];
+import { defaultContent } from "@/lib/defaults";
 
 const card = {
   hidden: { y: 50, opacity: 0 },
@@ -52,7 +14,8 @@ const card = {
   }),
 };
 
-export default function Collection() {
+export default function Collection({ items = defaultContent.products }) {
+  const products = items;
   return (
     <section
       id="collection"
@@ -114,7 +77,9 @@ export default function Collection() {
                   <h3 className="font-serif text-base font-semibold text-charcoal">
                     {p.name}
                   </h3>
-                  <p className="mt-1 text-sm text-charcoal/55">Stitched · Ready to wear</p>
+                  <p className="mt-1 text-sm text-charcoal/55">
+                    {p.detail || "Stitched · Ready to wear"}
+                  </p>
                 </div>
                 <p className="font-serif text-lg font-semibold text-gold-dark">
                   {p.price}

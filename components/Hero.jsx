@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { Sparkles, ArrowRight } from "lucide-react";
 import { whatsappLink } from "@/lib/site";
+import { defaultContent } from "@/lib/defaults";
 
 const container = {
   hidden: {},
@@ -13,7 +14,7 @@ const item = {
   show: { y: 0, opacity: 1, transition: { duration: 0.7, ease: "easeOut" } },
 };
 
-export default function Hero() {
+export default function Hero({ image = defaultContent.hero.image }) {
   return (
     <section
       id="home"
@@ -115,7 +116,7 @@ export default function Hero() {
             className="relative aspect-[3/4] overflow-hidden rounded-[2rem] shadow-soft ring-1 ring-gold/20"
           >
             <img
-              src="https://images.unsplash.com/photo-1733470324488-d0e10d014d80?auto=format&fit=crop&w=900&q=80"
+              src={image}
               alt="Luxe By Rahmah stitched suit"
               className="h-full w-full object-cover"
             />
